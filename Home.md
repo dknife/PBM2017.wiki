@@ -93,30 +93,30 @@
 
 #### 실습 12
 
-<img src=https://github.com/dknife/2016LecPBM/blob/master/ExCode/images/bulletAndGL.PNG width=100>
-<img src=https://github.com/dknife/2016LecPBM/blob/master/ExCode/images/boxDrop.PNG width=100>
+<img src=https://github.com/dknife/PBM2017/blob/master/ExCode/images/bulletAndGL.PNG width=100>
+<img src=https://github.com/dknife/PBM2017/blob/master/ExCode/images/boxDrop.PNG width=100>
 
 [실습 12-1 Bullet 엔진과 GL 연결]
-(https://github.com/dknife/2016LecPBM/tree/master/LectureNotes/BulletAndGL)
+(https://github.com/dknife/PBM2017/tree/master/LectureNotes/BulletAndGL)
 
 #### 실습 11
 
 [실습 11-1 Bullet 엔진 간단 이용] 
-(https://github.com/dknife/2016LecPBM/blob/master/LectureNotes/MyApp_HelloBulletMain.cpp)
+(https://github.com/dknife/PBM2017/blob/master/LectureNotes/MyApp_HelloBulletMain.cpp)
 
 #### 실습 10
 
-<img src=https://github.com/dknife/2016LecPBM/blob/master/ExCode/images/ClothNoDamp.PNG width=100>
-<img src=https://github.com/dknife/2016LecPBM/blob/master/ExCode/images/ClothWDamp.PNG width=100>
+<img src=https://github.com/dknife/PBM2017/blob/master/ExCode/images/ClothNoDamp.PNG width=100>
+<img src=https://github.com/dknife/PBM2017/blob/master/ExCode/images/ClothWDamp.PNG width=100>
 
 [실습 10-1 스프링으로 그물 만들기]
-(https://github.com/dknife/2016LecPBM/tree/master/ExCode/Ex09_01SpringCloth/Ex06_01CollisionStart)
+(https://github.com/dknife/PBM2017/tree/master/ExCode/Ex09_01SpringCloth/Ex06_01CollisionStart)
 
 [실습 10-2 댐퍼 모델을 추가하기]
-(https://github.com/dknife/2016LecPBM/tree/master/ExCode/Ex10_02SpringDamperCloth/Ex06_01CollisionStart)
+(https://github.com/dknife/PBM2017/tree/master/ExCode/Ex10_02SpringDamperCloth/Ex06_01CollisionStart)
 
 [실습 10-3 입자마다 법선 벡터 구하여 바람에 의한 양력,항력 주기]
-(https://github.com/dknife/2016LecPBM/tree/master/ExCode/Ex10_03WindCloth/Ex06_01CollisionStart)
+(https://github.com/dknife/PBM2017/tree/master/ExCode/Ex10_03WindCloth/Ex06_01CollisionStart)
 
 #### 실습 9 
 
@@ -124,89 +124,89 @@
 (https://github.com/dknife/2016LecPBM/tree/master/ExCode/Ex09_01SpringSimple/Ex06_01CollisionStart)
 
 [실습 9-2 스프링 네트워크 클래스 구현]
-(https://github.com/dknife/2016LecPBM/tree/master/ExCode/Ex09_01SpringMultispring/Ex06_01CollisionStart)
+(https://github.com/dknife/PBM2017/tree/master/ExCode/Ex09_01SpringMultispring/Ex06_01CollisionStart)
 
 #### 실습 8
 
-<img src=https://github.com/dknife/2016LecPBM/blob/master/ExCode/images/boundaryCollision.PNG width=100>
-<img src=https://github.com/dknife/2016LecPBM/blob/master/ExCode/images/collisionInSphere.PNG width=100>
-<img src=https://github.com/dknife/2016LecPBM/blob/master/ExCode/images/%EC%BA%A1%EC%B2%98.PNG width=100>
+<img src=https://github.com/dknife/PBM2017/blob/master/ExCode/images/boundaryCollision.PNG width=100>
+<img src=https://github.com/dknife/PBM2017/blob/master/ExCode/images/collisionInSphere.PNG width=100>
+<img src=https://github.com/dknife/PBM2017/blob/master/ExCode/images/%EC%BA%A1%EC%B2%98.PNG width=100>
 
 [실습 8-1 충격량을 이용한 충돌처리 - 2D]
 (https://github.com/dknife/2016LecPBM/tree/master/ExCode/Ex06_04CollisionWithImpulse/Ex06_01CollisionStart)
 
 [실습 8-2 충격량을 이용한 충돌처리 - 3D]
-(https://github.com/dknife/2016LecPBM/tree/master/ExCode/Ex06_04CollisionWithImpulse2/Ex06_01CollisionStart)
+(https://github.com/dknife/PBM2017/tree/master/ExCode/Ex06_04CollisionWithImpulse2/Ex06_01CollisionStart)
 
 [실습 8-3 입자 상호간의 인력 작용]
-(https://github.com/dknife/2016LecPBM/tree/master/ExCode/Ex08_01Attraction/Ex06_01CollisionStart)
+(https://github.com/dknife/PBM2017/tree/master/ExCode/Ex08_01Attraction/Ex06_01CollisionStart)
 
 #### 실습 7
 
-<img src=https://github.com/dknife/2016LecPBM/blob/master/ExCode/images/boundaryCollision.PNG width=100>
+<img src=https://github.com/dknife/PBM2017/blob/master/ExCode/images/boundaryCollision.PNG width=100>
 
 [실습 7-1 울타리에 충돌하는 공]
-(https://github.com/dknife/2016LecPBM/tree/master/ExCode/Ex06_02CollisionOnBoundary/Ex06_01CollisionStart)
+(https://github.com/dknife/PBM2017/tree/master/ExCode/Ex06_02CollisionOnBoundary/Ex06_01CollisionStart)
 
 [실습 7-2 울타리 충돌과 입자 상호간의 충돌]
-(https://github.com/dknife/2016LecPBM/tree/master/ExCode/Ex06_02CollisionMultiparticles/Ex06_01CollisionStart)
+(https://github.com/dknife/PBM2017/tree/master/ExCode/Ex06_02CollisionMultiparticles/Ex06_01CollisionStart)
 
 
 #### 실습 6
 
-<img src=https://github.com/dknife/201501Lec_GamePhysics/blob/master/images/collision.PNG width=100>
+<img src=https://github.com/dknife/PBM2017/blob/master/images/collision.PNG width=100>
 
 [실습 6-1 충돌처리 기본 코드]
-(https://github.com/dknife/2016LecPBM/tree/master/ExCode/Ex06_01CollisionStart/Ex06_01CollisionStart)
+(https://github.com/dknife/PBM2017/tree/master/ExCode/Ex06_01CollisionStart/Ex06_01CollisionStart)
 
 [실습 6-2 정면충돌 처리]
-(https://github.com/dknife/2016LecPBM/tree/master/ExCode/Ex06_01CollisionHeadonClash/Ex06_01CollisionStart)
+(https://github.com/dknife/PBM2017/tree/master/ExCode/Ex06_01CollisionHeadonClash/Ex06_01CollisionStart)
 
 
 #### 실습 5
 
-<img src=https://github.com/dknife/201501Lec_GamePhysics/blob/master/images/ExCode_4_1_2DRigid.PNG width=100>
+<img src=https://github.com/dknife/PBM2017/blob/master/images/ExCode_4_1_2DRigid.PNG width=100>
 
 [실습 5-1 2차원 강체 시뮬레이션 - 호버크래프트 시작]
-(https://github.com/dknife/2016LecPBM/tree/master/ExCode/Ex05_HoverCraft/Ex05_HoverCraft)
+(https://github.com/dknife/PBM2017/tree/master/ExCode/Ex05_HoverCraft/Ex05_HoverCraft)
 
 [실습 5-2 2차원 강체 시뮬레이션 - 호버크래프트 제어에 따른 동작 시뮬레이션 완성]
-(https://github.com/dknife/2016LecPBM/tree/master/ExCode/Ex05_HoverCraftFinished/Ex05_HoverCraft)
+(https://github.com/dknife/PBM2017/tree/master/ExCode/Ex05_HoverCraftFinished/Ex05_HoverCraft)
 
 
 
 #### 실습 4
 
-<img src=https://github.com/dknife/2016LecPBM/blob/master/ExCode/images/buoyancy.PNG width=100>
+<img src=https://github.com/dknife/PBM2017/blob/master/ExCode/images/buoyancy.PNG width=100>
 
 [실습 4-1 물과 공]
-(https://github.com/dknife/2016LecPBM/tree/master/ExCode/Ex04_Buoyance/Ex04_Buoyance)
+(https://github.com/dknife/PBM2017/tree/master/ExCode/Ex04_Buoyance/Ex04_Buoyance)
 
 [실습 4-2 잠긴 정도를 고려하고, 속도의 제곱에 비례하는 항력]
-(https://github.com/dknife/2016LecPBM/tree/master/ExCode/Ex04_Buoyance2/Ex04_Buoyance)
+(https://github.com/dknife/PBM2017/tree/master/ExCode/Ex04_Buoyance2/Ex04_Buoyance)
 
 #### 실습 3
 
-<img src=https://github.com/dknife/2016LecPBM/blob/master/ExCode/images/Ex03ParticleDynamics01.PNG width=100>
-<img src=https://github.com/dknife/2016LecPBM/blob/master/ExCode/images/Ex03ParticleDynamics02.PNG width=100>
+<img src=https://github.com/dknife/PBM2017/blob/master/ExCode/images/Ex03ParticleDynamics01.PNG width=100>
+<img src=https://github.com/dknife/PBM2017/blob/master/ExCode/images/Ex03ParticleDynamics02.PNG width=100>
 
 [실습 3-1 Dynamics를 이용한 입자 폭발 시뮬레이션] 
-(https://github.com/dknife/2016LecPBM/tree/master/ExCode/Ex03_DynamicsSimulator01/Ex03_DynamicsSimulator01)
+(https://github.com/dknife/PBM2017/tree/master/ExCode/Ex03_DynamicsSimulator01/Ex03_DynamicsSimulator01)
 
 [실습 3-2 바람을 추가한 시뮬레이션]
-(https://github.com/dknife/2016LecPBM/tree/master/ExCode/Ex03_DynamicsSimulator02/Ex03_DynamicsSimulator01)
+(https://github.com/dknife/PBM2017/tree/master/ExCode/Ex03_DynamicsSimulator02/Ex03_DynamicsSimulator01)
 
 #### 실습 2-A
 
-<img src=https://github.com/dknife/2016LecPBM/blob/master/ExCode/images/Ex02ParticleKinematics01.PNG width=100>
+<img src=https://github.com/dknife/PBM2017/blob/master/ExCode/images/Ex02ParticleKinematics01.PNG width=100>
 
 [[실습 2-1 개선된 스톱워치와 운동학 기반 입자 시뮬레이션 (기본코드)|PBM2015실습2-1]] 
 
-[실습 2-2 운동학 기반 입자 시뮬레이션 (동작)] (https://github.com/dknife/2016LecPBM/tree/master/ExCode/Ex02_KinematicSimulator02/Ex02_KinematicSimulator01)
+[실습 2-2 운동학 기반 입자 시뮬레이션 (동작)] (https://github.com/dknife/PBM2017/tree/master/ExCode/Ex02_KinematicSimulator02/Ex02_KinematicSimulator01)
 
 #### 실습 2-B
 
-<img src=https://github.com/dknife/201501Lec_GamePhysics/blob/master/images/ExCode2_3_KineExplosion.PNG width=100>
+<img src=https://github.com/dknife/PBM2017/blob/master/images/ExCode2_3_KineExplosion.PNG width=100>
 
 [실습 2-3 입자 폭발 시뮬레이션의 Kinematics 기반 구현] 
 (https://github.com/dknife/2016LecPBM/tree/master/ExCode/Ex02_KinematicSimulator03/Ex02_KinematicSimulator01)
@@ -214,11 +214,11 @@
 
 #### 실습 1
 
-<img src=https://github.com/dknife/201501Lec_GamePhysics/blob/master/images/ExCode_1_1_Timer.png width=100>
+<img src=https://github.com/dknife/PBM2017/blob/master/images/ExCode_1_1_Timer.png width=100>
 
 [[실습 1-0 OpenGL 테스트 |PBM2015실습1-1]] 
 
-실습 1-1 스톱워치를 이용한 시계 구현(https://github.com/dknife/2016LecPBM/tree/master/ExCode/Ex01_Timer/Ex01_Timer)
+실습 1-1 스톱워치를 이용한 시계 구현(https://github.com/dknife/PBM2017/tree/master/ExCode/Ex01_Timer/Ex01_Timer)
 
 
 
