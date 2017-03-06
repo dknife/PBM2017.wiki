@@ -13,7 +13,7 @@
 
 ### 강의 노트
 
-<img src=https://github.com/dknife/PBM2017/blob/master/ExCode/images/boxDrop.PNG width=100>
+<img src=https://github.com/dknife/2016LecPBM/blob/master/ExCode/images/boxDrop.PNG width=100>
 
 * [보조 강의 Bullet 엔진 사용하기 1]
 (https://github.com/dknife/PBM2017/raw/master/LectureNotes/Bullet3Tutorial00.pdf)
@@ -93,8 +93,8 @@
 
 #### 실습 12
 
-<img src=https://github.com/dknife/PBM2017/blob/master/ExCode/images/bulletAndGL.PNG width=100>
-<img src=https://github.com/dknife/PBM2017/blob/master/ExCode/images/boxDrop.PNG width=100>
+<img src=https://github.com/dknife/2016LecPBM/blob/master/ExCode/images/bulletAndGL.PNG width=100>
+<img src=https://github.com/dknife/2016LecPBM/blob/master/ExCode/images/boxDrop.PNG width=100>
 
 [실습 12-1 Bullet 엔진과 GL 연결]
 (https://github.com/dknife/PBM2017/tree/master/LectureNotes/BulletAndGL)
