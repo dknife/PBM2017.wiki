@@ -7,6 +7,7 @@
 수업의 목표: 물리 모델을 이용한 사실적 동작 생성 기법에 대해 이해한다.
 
 [실습을 위한 Simple Engine v.0.1 다운로드]
+(https://github.com/dknife/PBM2017/blob/master/SimpleEnginDownload/SimpleEnginDownload.zip)
 
 [Windows 사용시 필요한 freeglut 다운로드 사이트](https://github.com/dknife/201502_Graphics/raw/master/Resources/freeglut3.0_32.zip)
 
