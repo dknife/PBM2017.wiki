@@ -332,7 +332,6 @@ void CKangGL::checkTime(double &dt, double &et) {
 		getCurrentTime(&endCount);
 	}
 	et = diffTimeInMicroSec(startCount, endCount);
-	printf("et = %f\n", et);
 }
 
 
@@ -441,7 +440,6 @@ public:
 	virtual void doSimulation(double dt, double currentTime) { // time in seconds
 		
 		point->setLocation(cos(currentTime*6.28), 3, sin(currentTime*6.28));
-		printf("currentTime = %lf", currentTime);
 	}
 };
 
