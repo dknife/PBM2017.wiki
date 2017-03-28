@@ -20,6 +20,7 @@
 
 [[실습 2-1 중력에 의한 운동 (kinematics vs. dynamics) | 2017PBMEx0201]]
  
+[실습 2-2 폭발하는 입자](https://github.com/dknife/PBM2017/tree/master/ExCode/Ex2017_03_01_Particles/Ex2017_03_01_Particles)
 
 [[성적확인|2017_PBM_Scores]]
 
