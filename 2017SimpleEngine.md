@@ -180,7 +180,7 @@ void GLSetupWith(CKangGL *window, int *pargc, char **argv, const char *title);
 
 
 // Constructor
-CKangGL::CKangGL() : bStarted(false), bPaused(false), plane(NULL) {  
+CKangGL::CKangGL() : bStarted(false), bPaused(false), plane(NULL) {
 	nPoints = 0;
 	mEx = 1;
 	mEy = 1;
@@ -220,11 +220,11 @@ void CKangGL::idle(void) {
 	double dt, et;
 	checkTime(dt, et); // in microseconds
 
-	actions(dt/1000000.0, et/1000000.0); // in seconds
+	actions(dt / 1000000.0, et / 1000000.0); // in seconds
 
 }
 
-void CKangGL:: display(void) {
+void CKangGL::display(void) {
 	if (plane) plane->visualize();
 	for (int i = 0; i < nPoints; i++) {
 		pointList[i]->visualize();
@@ -249,8 +249,6 @@ void CKangGL::start() {
 
 	bStarted = true; bPaused = false;
 	this->init();
-	
-	
 }
 
 void CKangGL::stop() {
@@ -260,7 +258,7 @@ void CKangGL::stop() {
 	this->clean();
 }
 
-void CKangGL::pause() {	
+void CKangGL::pause() {
 	bPaused = true;
 }
 
@@ -316,17 +314,18 @@ void CKangGL::addMicroSeconds(_timeCountType* orgTime, double timeToBeAddedInMic
 
 void CKangGL::checkTime(double &dt, double &et) {
 	// dt
+	tempCount = checkCount;
+	getCurrentTime(&checkCount);
+
 	if (!bStarted || bPaused) dt = 0.0;
-	else {
-		tempCount = checkCount;
-		getCurrentTime(&checkCount);
+	else {		
 		dt = diffTimeInMicroSec(tempCount, checkCount);
 	}
 
 	// et
-	if (!bStarted) {		
+	if (!bStarted) {
 		getCurrentTime(&endCount);
-		startCount = endCount;		
+		startCount = endCount;
 	}
 	else {
 		getCurrentTime(&endCount);
@@ -363,7 +362,7 @@ void display() {
 	gluLookAt(win->mEx, win->mEy, win->mEz, win->mTx, win->mTy, win->mTz, win->mUx, win->mUy, win->mUz);
 
 	win->display();
-	glutSwapBuffers();	
+	glutSwapBuffers();
 }
 
 void reshapeFunction(int w, int h) {
