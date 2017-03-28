@@ -18,6 +18,8 @@
 
 [[실습 2-1을 위한 vec3d와 연산자|2017PBMVec3d]]
 
+[[실습 2-1 중력에 의한 운동 (kinematics vs. dynamics) | 2017PBMEx0201]]
+ 
 
 [[성적확인|2017_PBM_Scores]]
 
