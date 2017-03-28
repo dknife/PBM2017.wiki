@@ -28,6 +28,8 @@
 
 숙제 1: simple engine을 활용하여 원운동을 하는 점을 구현하라.
 
+숙제 2: 폭발하는 입자가 바닥에서 자연스럽게 멈추는 마찰 모델을 구현해 보라.
+
 ### 강의 노트
 
 <img src=https://github.com/dknife/2016LecPBM/blob/master/ExCode/images/boxDrop.PNG width=100>
