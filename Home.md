@@ -34,50 +34,37 @@
 
 <img src=https://github.com/dknife/2016LecPBM/blob/master/ExCode/images/boxDrop.PNG width=100>
 
-* [보조 강의 Bullet 엔진 사용하기 1]
-(https://github.com/dknife/PBM2017/raw/master/LectureNotes/Bullet3Tutorial00.pdf)
+* [보조 강의 Bullet 엔진 사용하기 1](https://github.com/dknife/PBM2017/raw/master/LectureNotes/Bullet3Tutorial00.pdf)
 
-* [보조 강의 Bullet 엔진 사용하기 2 - GL과 연결]
-(https://github.com/dknife/PBM2017/raw/master/LectureNotes/Bullet3Tutorial01.pdf)
+* [보조 강의 Bullet 엔진 사용하기 2 - GL과 연결](https://github.com/dknife/PBM2017/raw/master/LectureNotes/Bullet3Tutorial01.pdf)
 
-* * [소스코드 1 - 구]
-(https://github.com/dknife/PBM2017/tree/master/LectureNotes/BulletAndGL)
+* * [소스코드 1 - 구](https://github.com/dknife/PBM2017/tree/master/LectureNotes/BulletAndGL)
 
-* * [소스코드 2 - 박스 추가] 
-(https://github.com/dknife/PBM2017/tree/master/ExCode/Ex11_01_BulletAndGL)
+* * [소스코드 2 - 박스 추가](https://github.com/dknife/PBM2017/tree/master/ExCode/Ex11_01_BulletAndGL)
 
-[강의 0 - 물리기반 모델링의 소개] 
-(https://github.com/dknife/PBM2017/raw/master/LectureNotes/LecGP01_basics.pdf)
+[강의 0 - 물리기반 모델링의 소개](https://github.com/dknife/PBM2017/raw/master/LectureNotes/LecGP01_basics.pdf)
 
-[강의 1,2 - 물리의 기초와 시간 - Chapter 1]
-(https://github.com/dknife/PBM2017/raw/master/LectureNotes/LecKOR02ForceAndTime.pdf)
+[강의 1,2 - 물리의 기초와 시간 - Chapter 1](https://github.com/dknife/PBM2017/raw/master/LectureNotes/LecKOR02ForceAndTime.pdf)
 
-[강의 3 - 운동학의 개념 - Chapter 2]
-(https://github.com/dknife/PBM2017/raw/master/LectureNotes/LecKOR03Kinematics.pdf)
+[강의 3 - 운동학의 개념 - Chapter 2](https://github.com/dknife/PBM2017/raw/master/LectureNotes/LecKOR03Kinematics.pdf)
 
-[강의 4 - 힘과 운동 - Chapter 7 and Chapter 3]
-(https://github.com/dknife/PBM2017/raw/master/LectureNotes/LecKor04Dynamics.pdf)
+[강의 4 - 힘과 운동 - Chapter 7 and Chapter 3](https://github.com/dknife/PBM2017/raw/master/LectureNotes/LecKor04Dynamics.pdf)
 
-[강의 5 - 다양한 힘 - Chapter 7 and Chapter 3]
-(https://github.com/dknife/PBM2017/raw/master/LectureNotes/LecKOR05Buoyance.pdf)
+[강의 5 - 다양한 힘 - Chapter 7 and Chapter 3](https://github.com/dknife/PBM2017/raw/master/LectureNotes/LecKOR05Buoyance.pdf)
 
 "강의 6 - 중간고사"
 
 [강의 7,8 - 2차원 강체 시뮬레이터 - Chapter 9](https://github.com/dknife/PBM2017/raw/master/LectureNotes/LecKOR062DRigid.pdf)
 
-[1부 전체 - 국문 강의 노트]
-(https://github.com/dknife/PBM2017/raw/master/LectureNotes/LecKOR062DRigid.pdf)
+[1부 전체 - 국문 강의 노트](https://github.com/dknife/PBM2017/raw/master/LectureNotes/LecKOR062DRigid.pdf)
 
-[강의 9 - 충돌 관련 기초 - Chapter 5]
-(https://github.com/dknife/PBM2017/raw/master/LectureNotes/LecGP06_CollisionResponseKorean.pdf)
+[강의 9 - 충돌 관련 기초 - Chapter 5](https://github.com/dknife/PBM2017/raw/master/LectureNotes/LecGP06_CollisionResponseKorean.pdf)
 
 [강의 A - 스프링 댐퍼 모델 - Chapter 13](https://github.com/dknife/PBM2017/raw/master/LectureNotes/LecGP07_SpringDamperKorean.pdf)
 
-[강의 B - 비탄성 충돌 반응 (+ 인력실험) - Chapter 5]
-(https://github.com/dknife/PBM2017/raw/master/LectureNotes/LecGP08_InelasticCollision.pdf)
+[강의 B - 비탄성 충돌 반응 (+ 인력실험) - Chapter 5](https://github.com/dknife/PBM2017/raw/master/LectureNotes/LecGP08_InelasticCollision.pdf)
 
-[강의 C - 당구게임]
-(https://github.com/dknife/PBM2017/raw/master/LectureNotes/LecGP09_BilliardGame.pdf)
+[강의 C - 당구게임](https://github.com/dknife/PBM2017/raw/master/LectureNotes/LecGP09_BilliardGame.pdf)
 
 "강의 D - 기말고사"
 
