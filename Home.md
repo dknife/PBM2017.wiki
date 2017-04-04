@@ -24,6 +24,8 @@
 
 [실습 3 준비 - 구](https://github.com/dknife/PBM2017/tree/master/ExCode/Ex2017_04_01_Sphere/Ex2017_04_01_Sphere)
 
+[실습 3 바닥에 튀는 공](https://github.com/dknife/PBM2017/tree/master/ExCode/Ex2017_04_02_SpheresBuoy/Ex2017_04_02_SpheresBuoy)
+
 [[성적확인|2017_PBM_Scores]]
 
 ### 숙제
