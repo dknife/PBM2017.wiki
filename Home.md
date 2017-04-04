@@ -22,6 +22,8 @@
  
 [실습 2-2 폭발하는 입자](https://github.com/dknife/PBM2017/tree/master/ExCode/Ex2017_03_01_Particles/Ex2017_03_01_Particles)
 
+[실습 3 준비 - 구](https://github.com/dknife/PBM2017/tree/master/ExCode/Ex2017_04_01_Sphere/Ex2017_04_01_Sphere)
+
 [[성적확인|2017_PBM_Scores]]
 
 ### 숙제
