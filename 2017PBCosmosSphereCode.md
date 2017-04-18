@@ -61,6 +61,19 @@ public:
 				// collision.....
 				if (len < R) {
 					len = R;
+					float d = R - len;  // penetration
+					sphere[i]->move(-(mj*d/M)*xij);
+					sphere[j]->move( (mi*d/M)*xij);
+					// is sphere i trying to approach?
+					vec3d vi = sphere[i]->getVelocity();
+					vec3d vj = sphere[j]->getVelocity();
+					vec3d v_rel = vi - vj;
+					float approaching = dot(v_rel, xij);
+					if (approaching > 0) {
+						vec3d appVel = approaching*xij;
+						sphere[i]->setVelocity(vi - appVel);
+						sphere[j]->setVelocity(vj + appVel);
+					}
 				}
 				
 				vec3d f = (G*mi*mj/(len*len))*xij;
