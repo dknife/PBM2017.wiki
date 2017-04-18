@@ -34,7 +34,7 @@ public:
 			sphere[i]->setLocation(vec3d(rand(-100,100), 0, rand(-100,100)));
 			sphere[i]->setVelocity(vec3d(0,0,0));
 			sphere[i]->setAcc(vec3d(0, 0, 0));
-			sphere[i]->setRadius(rand(0.2, 0.5));
+			sphere[i]->setRadius(rand(0.5, 3.0));
 		}
 	};
 
@@ -44,7 +44,26 @@ public:
 
 	virtual void doSimulation(double dt, double currentTime) { // time in seconds
 
-		float G = 100.0;
+		float G = 10.0;
+		for (int i = 0; i < NSPHERES; i++) {
+			for (int j = i+1; j < NSPHERES; j++) {
+				vec3d xi = sphere[i]->getLocation();
+				vec3d xj = sphere[j]->getLocation();
+				vec3d xij = xj - xi;
+				float mi = sphere[i]->mass;
+				float mj = sphere[j]->mass;
+				float lenSqr = xij.lenSquare();
+				vec3d f = (G*mi*mj/(lenSqr))*xij.getNormalized();
+				sphere[i]->addAcc(f/mi);
+				sphere[j]->addAcc(f/(-mj));			
+			}
+		}
+
+		// simulate
+		for (int i = 0; i < NSPHERES; i++) {
+			sphere[i]->simulate(dt);
+			sphere[i]->initAcc();
+		}
 
 	}	
 };
