@@ -28,6 +28,8 @@
 
 [[실습 4-1 Sphere 클래스 개선 - sphere.h / sphere.cpp |2017PBMnewSphereCode]]
 
+[[실습 4-2 천체 흉내 - sphere.h / sphere.cpp |2017PBMnewSphereCode]]
+
 [[성적확인|2017_PBM_Scores]]
 
 ### 숙제
