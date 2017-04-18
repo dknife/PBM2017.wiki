@@ -8,7 +8,7 @@
 
 [실습을 위한 Simple Engine v.0.1 다운로드](https://github.com/dknife/PBM2017/blob/master/SimpleEngine.zip)
 
-[Windows 사용시 필요한 freeglut 다운로드 사이트](https://github.com/dknife/201502_Graphics/raw/master/Resources/freeglut3.0_32.zip)
+[Windows 사용시 필요한 freeglut 다운로드 사이트(https://github.com/dknife/201502_Graphics/raw/master/Resources/freeglut3.0_32.zip)
 
 ### 2017 실습 
 
