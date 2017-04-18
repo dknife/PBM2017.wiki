@@ -26,8 +26,7 @@
 
 [실습 3-1 바닥에 튀는 공](https://github.com/dknife/PBM2017/tree/master/ExCode/Ex2017_04_02_SpheresBuoy/Ex2017_04_02_SpheresBuoy)
 
-[실습 4-1 Sphere 클래스 개선]
-(https://github.com/dknife/PBM2017/tree/master/ExCode/Ex2017_05_01_Attraction/Ex2017_05_01_Attraction)
+[실습 4-1 Sphere 클래스 개선](https://github.com/dknife/PBM2017/tree/master/ExCode/Ex2017_05_01_Attraction/Ex2017_05_01_Attraction)
 
 [[성적확인|2017_PBM_Scores]]
 
