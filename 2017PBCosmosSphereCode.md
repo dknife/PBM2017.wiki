@@ -44,7 +44,7 @@ public:
 
 	virtual void doSimulation(double dt, double currentTime) { // time in seconds
 
-		float G = 10.0;
+		float G = 100.0;
 		for (int i = 0; i < NSPHERES; i++) {
 			for (int j = i+1; j < NSPHERES; j++) {
 				vec3d xi = sphere[i]->getLocation();
@@ -52,8 +52,18 @@ public:
 				vec3d xij = xj - xi;
 				float mi = sphere[i]->mass;
 				float mj = sphere[j]->mass;
-				float lenSqr = xij.lenSquare();
-				vec3d f = (G*mi*mj/(lenSqr))*xij.getNormalized();
+				float M = mi+mj;
+				float len = xij.len();
+				float ri = sphere[i]->getRadius();
+				float rj = sphere[j]->getRadius();
+				float R = ri + rj;
+				xij.normalize();			
+				// collision.....
+				if (len < R) {
+					len = R;
+				}
+				
+				vec3d f = (G*mi*mj/(len*len))*xij;
 				sphere[i]->addAcc(f/mi);
 				sphere[j]->addAcc(f/(-mj));			
 			}
