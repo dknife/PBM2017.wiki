@@ -31,7 +31,7 @@
 [[실습 4-2 천체 흉내 첫 시도 - main.cpp / sphere.h / sphere.cpp |2017PBCosmosSphereCode]]
 
 
-[실습 5-2 호버크래프트]
+[실습 5-2 호버크래프트](https://github.com/dknife/PBM2017/tree/master/ExCode/Ex2017_Hovercraft/Ex2017_Hovercraft)
 
 [[성적확인|2017_PBM_Scores]]
 
