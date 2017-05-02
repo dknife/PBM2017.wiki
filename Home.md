@@ -41,6 +41,8 @@
 
 숙제 2: 폭발하는 입자가 바닥에서 자연스럽게 멈추는 마찰 모델을 구현해 보라.
 
+숙제 3: 호버크래프트 코드를 활용하여 이 호버크래프트를 추적하는 카메라를 구현해 보라.
+
 ### 강의 노트
 
 <img src=https://github.com/dknife/2016LecPBM/blob/master/ExCode/images/boxDrop.PNG width=100>
