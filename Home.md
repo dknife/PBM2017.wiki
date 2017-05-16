@@ -33,7 +33,7 @@
 
 [실습 5-2 호버크래프트](https://github.com/dknife/PBM2017/tree/master/ExCode/Ex2017_Hovercraft/Ex2017_Hovercraft)
 
-[실습 6-1 충돌하는 구]()
+[실습 6-1 충돌하는 구](https://github.com/dknife/PBM2017/tree/master/ExCode/Ex2017_06_01_CollidingSpheres/Ex2017_06_01_CollidingSpheres)
 
 [[성적확인|2017_PBM_Scores]]
 
