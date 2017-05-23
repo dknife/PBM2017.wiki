@@ -1,5 +1,4 @@
 ``` c++
-
 #include "./GLUT/freeglut.h"
 #include <math.h>
 #include <stdio.h>
@@ -55,9 +54,7 @@ public:
 		for (int iteration = 0; iteration < div; iteration++) {
 			for (int i = 0; i < NSPHERES; i++) {
 				if (i > 0) {
-					sphere[i]->addAcc(vec3d(0, -10, 0));
-					vec3d drag = -0.05*sphere[i]->getVelocity();
-					sphere[i]->addAcc(drag / sphere[i]->mass);
+					sphere[i]->addAcc(vec3d(0, -10, 0));					
 				}
 
 				sphere[i]->simulate(dt);
@@ -122,7 +119,5 @@ int main(int argc, char **argv) {
 	CMyWindow* mywin = new CMyWindow();
 	GLSetupWith(mywin, &argc, argv, "my simple window");
 }
-
-
 
 ```
