@@ -35,6 +35,8 @@
 
 [실습 6-1 충돌하는 구](https://github.com/dknife/PBM2017/tree/master/ExCode/Ex2017_06_01_CollidingSpheres/Ex2017_06_01_CollidingSpheres)
 
+[[실습 6-2 경계 내에서 충돌하는 구|2017_collidingSphereInBoundary]]
+
 [[성적확인|2017_PBM_Scores]]
 
 ### 숙제
