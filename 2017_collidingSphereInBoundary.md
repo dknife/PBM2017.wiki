@@ -23,7 +23,7 @@ public:
 	CMyWindow() : CKangGL() {
 		for(int i=0;i<NSPHERES;i++) sphere[i] = addSphere();
 		addPlane(50, 50, 5);
-		setCamera(15, 15, 15, 0, 0, 0, 0, 1, 0);		
+		setCamera(10, 0, 25, 0, 0, 0, 0, 1, 0);		
 	}
 	~CMyWindow() {
 		removeSpheres();
@@ -40,7 +40,7 @@ public:
 			sphere[i]->setLocation(p);
 			sphere[i]->setVelocity(-p);
 			sphere[i]->setAcc(vec3d(0, 0, 0));
-			sphere[i]->setRadius(rand(0.5,1.0));
+			sphere[i]->setRadius(rand(0.1, 1.0));
 		}
 	};
 
@@ -49,20 +49,28 @@ public:
 	}
 
 	virtual void doSimulation(double dt, double currentTime) { // time in seconds
-		dt = 0.001;
-		for (int iteration = 0; iteration < 10; iteration++) {
+		int div = 10;
+		if (dt > 0.03) dt = 0.01; 
+		dt = dt / div;
+		for (int iteration = 0; iteration < div; iteration++) {
 			for (int i = 0; i < NSPHERES; i++) {
+				if (i > 0) {
+					sphere[i]->addAcc(vec3d(0, -10, 0));
+					vec3d drag = -0.05*sphere[i]->getVelocity();
+					sphere[i]->addAcc(drag / sphere[i]->mass);
+				}
+
 				sphere[i]->simulate(dt);
-					sphere[i]->initAcc();
+				sphere[i]->initAcc();				
 			}
 
 			// spheres - boundary collision
 			//
 			// collision check
-			float e = 1.0;
+			float e = 0.5;
 			for (int i = 1; i < NSPHERES; i++) {
 				vec3d p = sphere[i]->getLocation();
-				float d = p.len() - sphere[0]->getRadius();
+				float d = p.len() + sphere[i]->radius - sphere[0]->getRadius();
 				if ( d > 0 ) {
 					// collision handling
 					vec3d N = -p.getNormalized();
@@ -95,9 +103,10 @@ public:
 					float v2 = dot(sphere[j]->getVelocity(), N);
 					float v1new;
 					float v2new;
-					if (distance < r1 + r2) {
-						v1new = (2 * m2*v2 + (m1 - m2)*v1) / (m1 + m2);
-						v2new = (2 * m1*v1 + (m2 - m1)*v2) / (m1 + m2);
+					if (distance < r1 + r2 && v1 - v2 < 0	) {
+
+						v1new = (2.0 * m2*v2 + (m1 - m2)*v1) / (m1 + m2);
+						v2new = (2.0 * m1*v1 + (m2 - m1)*v2) / (m1 + m2);
 						sphere[i]->setVelocity(
 							sphere[i]->getVelocity() + (v1new-v1)*N);
 						sphere[j]->setVelocity(
@@ -113,6 +122,7 @@ int main(int argc, char **argv) {
 	CMyWindow* mywin = new CMyWindow();
 	GLSetupWith(mywin, &argc, argv, "my simple window");
 }
+
 
 
 ```
