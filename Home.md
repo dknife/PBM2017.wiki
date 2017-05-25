@@ -37,6 +37,9 @@
 
 [[실습 7-1 경계 내에서 충돌하는 구|2017_collidingSphereInBoundary]]
 
+
+[옷감 시뮬레이션 시작](https://github.com/dknife/PBM2017/raw/master/ExCode/Ex2017_08_01_ClothSim.zip)
+
 [[성적확인|2017_PBM_Scores]]
 
 ### 숙제
