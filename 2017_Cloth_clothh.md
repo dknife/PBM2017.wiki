@@ -1,12 +1,31 @@
 ``` c++
 
 #pragma once
+#include "vec3d.h"
 
-class CCloth {
+class CSpring {
 public:
-	CCloth();
-
-	void visualize();
+	int i;
+	int j;
+	float l0;
+	float k;
 };
 
+class CCloth {
+	int w;
+	int h;
+	
+	CSpring *spring;
+
+	vec3d *loc; // w * h locations
+	vec3d *vel; // w * h velocities
+	vec3d *force; // w * h forces
+	float *mass; // w * h masses
+
+public:
+	CCloth(int nRow, int nCol, float width, float height, float _mass);
+
+	void simulate(float dt);
+	void visualize();
+};
 ```
