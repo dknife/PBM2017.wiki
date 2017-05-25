@@ -96,7 +96,23 @@ void CCloth::simulate(float dt) {
 		force[p2] = force[p2] - f;
 	}
 
+	// compute damping forces
+	for (int i = 0; i < nSpring; i++) {
+		int p1 = spring[i].i;
+		int p2 = spring[i].j;
+		vec3d velRelative = vel[p1] - vel[p2]; // relative velocity of p1 to p2;
+		float dampingCoeff = 0.1;		
+		vec3d dir = (loc[p2] - loc[p1]).getNormalized();
+		float VdotDir = dot(velRelative, dir);
+		velRelative = VdotDir * dir;
+		vec3d damping = -dampingCoeff * velRelative;
+
+		force[p1] = force[p1] + damping;
+		force[p2] = force[p2] - damping;
+	}
+
 	force[0].set(0, 0, 0);
+	force[w-1].set(0, 0, 0);
 
 	// integrate
 	for (int i = 0; i < w*h; i++) {
