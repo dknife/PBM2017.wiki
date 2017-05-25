@@ -33,5 +33,4 @@ public:
 	void simulate(float dt);
 	void visualize();
 };
-
 ```
