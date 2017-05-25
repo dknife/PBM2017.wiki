@@ -6,10 +6,10 @@
 #include <stdio.h>
 #pragma comment(lib, "freeglut.lib")
 
-CCloth::CCloth(int nRow, int nCol, float width, float height,  float _mass):
+CCloth::CCloth(int nRow, int nCol, float width, float height,  float _mass, float _k):
 	w(nCol), h(nRow)
 {
-	int nPart = w * h;
+	nPart = w * h;
 	loc = new vec3d[nPart];
 	vel = new vec3d[nPart];
 	force = new vec3d[nPart];
@@ -17,56 +17,86 @@ CCloth::CCloth(int nRow, int nCol, float width, float height,  float _mass):
 
 	float xStep = width / (w-1);
 	float yStep = height / (h - 1);
-	for (int i = 0; i < w*h; i++) {
+	for (int i = 0; i < nPart; i++) {
 		float x = (i % w)*xStep;
 		float y = (i / w)*yStep;
-		loc[i].set(x, y, 0);
+		loc[i].set(x, 50, y);
 		vel[i].set(0, 0, 0);
 		force[i].set(0, 0, 0);
 
-		mass[i] = _mass / (w*h);
+		mass[i] = _mass / nPart;
 	}
 
 	// springs....
-	spring = new CSpring[(w - 1)*h + (h - 1)*w + (w - 1)*(h - 1) * 2];
+	nHSpring = (w - 1)*h;
+	nVSpring = (h - 1)*w;
+	nDSpring = (w - 1)*(h - 1) * 2;
+	nSpring = nHSpring + nVSpring + nDSpring;
+
+	spring = new CSpring[nSpring];
 
 	// horizontal springs
-	for (int i = 0; i < (w - 1)*h; i++) {
+	for (int i = 0; i < nHSpring ; i++) {
 		// which row
 		int col = i % (w - 1);
 		int row = i / (w - 1);
 		spring[i].i = row*w + col;
 		spring[i].j = spring[i].i + 1;
+		spring[i].l0 = xStep;
+		spring[i].k = _k / xStep;
 	}
 	// vertical springs
-	for (int i = 0; i < (h-1)*w; i++) {
+	for (int i = 0; i < nVSpring; i++) {
 		// which row
 		int col = i % w ;
 		int row = i / w ;
-		spring[i + (w - 1)*h].i = row*w + col;
-		spring[i + (w - 1)*h].j = (row + 1)*w + col;
+		int idx = i + nHSpring;
+		spring[idx].i = row*w + col;
+		spring[idx].j = (row + 1)*w + col;
+		spring[idx].l0 = yStep;
+		spring[idx].k = _k / yStep;
 	}
 	
 	// diagonal springs
-	for (int i = 0; i < (w - 1)*(h - 1) ; i++) {
+	int l0 = sqrt(xStep*xStep + yStep*yStep);
+	for (int i = 0; i < nDSpring/2 ; i++) {
 		// which row
 		int col = i % (w - 1);
 		int row = i / (w - 1);
-		spring[i * 2 + (w - 1)*h + (h - 1)*w].i = row*w + col;
-		spring[i * 2 + (w - 1)*h + (h - 1)*w].j = (row+1)*w + col+1;
-		spring[i * 2 + (w - 1)*h + (h - 1)*w + 1].i = (row + 1)*w + col;
-		spring[i * 2 + (w - 1)*h + (h - 1)*w + 1].j = row*w + col+1;
+		int idx = i * 2 + nHSpring + nVSpring;
+		spring[idx].i = row*w + col;
+		spring[idx].j = (row+1)*w + col+1;
+		spring[idx + 1].i = (row + 1)*w + col;
+		spring[idx + 1].j = row*w + col+1;
+		spring[idx].l0 = l0;
+		spring[idx].k = _k / l0;
+		spring[idx + 1].l0 = l0;		
+		spring[idx + 1].k = _k / l0;
 	}
 
 }
 
 void CCloth::simulate(float dt) {
 
-	// set force
+	// init force and set gravity
 	for (int i = 0; i < w*h; i++) {
 		force[i].set(0, 0, 0);
 		force[i] = mass[i] * vec3d(0, -10, 0);
 	}
+
+	// compute spring forces
+	for (int i = 0; i < nSpring; i++) {
+		int p1 = spring[i].i;
+		int p2 = spring[i].j;
+		vec3d dir = loc[p2] - loc[p1];
+		float l = dir.len();
+		float d = l - spring[i].l0;
+		vec3d f = spring[i].k * d * dir.getNormalized();
+		force[p1] = force[p1] + f;
+		force[p2] = force[p2] - f;
+	}
+
+	force[0].set(0, 0, 0);
 
 	// integrate
 	for (int i = 0; i < w*h; i++) {
@@ -81,14 +111,14 @@ void CCloth::visualize() {
 	glColor3f(1, 0, 0);
 	glPointSize(3);
 	glBegin(GL_POINTS);
-	for (int i = 0; i < w*h; i++) {
+	for (int i = 0; i < nPart; i++) {
 		glVertex3f(loc[i].x, loc[i].y, loc[i].z);
 	}
 	glEnd();
 	glPointSize(0);
 
 	glBegin(GL_LINES);
-	for (int i = 0; i < (w - 1)*h + (h - 1)*w + (w - 1)*(h - 1) * 2; i++) {
+	for (int i = 0; i < nSpring; i++) {
 		int idx1 = spring[i].i;
 		int idx2 = spring[i].j;
 		glVertex3f(loc[idx1].x, loc[idx1].y, loc[idx1].z);
