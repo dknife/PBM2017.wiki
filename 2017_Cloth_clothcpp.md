@@ -6,7 +6,7 @@
 #include <stdio.h>
 #pragma comment(lib, "freeglut.lib")
 
-CCloth::CCloth(int nRow, int nCol, float width, float height,  float _mass, float _k):
+CCloth::CCloth(int nRow, int nCol, float width, float height, float _mass, float _k) :
 	w(nCol), h(nRow)
 {
 	nPart = w * h;
@@ -15,7 +15,7 @@ CCloth::CCloth(int nRow, int nCol, float width, float height,  float _mass, floa
 	force = new vec3d[nPart];
 	mass = new float[nPart];
 
-	float xStep = width / (w-1);
+	float xStep = width / (w - 1);
 	float yStep = height / (h - 1);
 	for (int i = 0; i < nPart; i++) {
 		float x = (i % w)*xStep;
@@ -36,7 +36,7 @@ CCloth::CCloth(int nRow, int nCol, float width, float height,  float _mass, floa
 	spring = new CSpring[nSpring];
 
 	// horizontal springs
-	for (int i = 0; i < nHSpring ; i++) {
+	for (int i = 0; i < nHSpring; i++) {
 		// which row
 		int col = i % (w - 1);
 		int row = i / (w - 1);
@@ -48,29 +48,29 @@ CCloth::CCloth(int nRow, int nCol, float width, float height,  float _mass, floa
 	// vertical springs
 	for (int i = 0; i < nVSpring; i++) {
 		// which row
-		int col = i % w ;
-		int row = i / w ;
+		int col = i % w;
+		int row = i / w;
 		int idx = i + nHSpring;
 		spring[idx].i = row*w + col;
 		spring[idx].j = (row + 1)*w + col;
 		spring[idx].l0 = yStep;
 		spring[idx].k = _k / yStep;
 	}
-	
+
 	// diagonal springs
-	int l0 = sqrt(xStep*xStep + yStep*yStep);
-	for (int i = 0; i < nDSpring/2 ; i++) {
+	float l0 = sqrt(xStep*xStep + yStep*yStep);
+	for (int i = 0; i < nDSpring / 2; i++) {
 		// which row
 		int col = i % (w - 1);
 		int row = i / (w - 1);
 		int idx = i * 2 + nHSpring + nVSpring;
 		spring[idx].i = row*w + col;
-		spring[idx].j = (row+1)*w + col+1;
+		spring[idx].j = (row + 1)*w + col + 1;
 		spring[idx + 1].i = (row + 1)*w + col;
-		spring[idx + 1].j = row*w + col+1;
+		spring[idx + 1].j = row*w + col + 1;
 		spring[idx].l0 = l0;
 		spring[idx].k = _k / l0;
-		spring[idx + 1].l0 = l0;		
+		spring[idx + 1].l0 = l0;
 		spring[idx + 1].k = _k / l0;
 	}
 
@@ -107,13 +107,16 @@ void CCloth::simulate(float dt) {
 		vec3d v1 = vel[p1];
 		vec3d v2 = vel[p2];
 		vec3d vRel = v1 - v2;
-		vec3d F_damp = - dampingCoeff * vRel;
+		vec3d dir = loc[p2] - loc[p1];
+		dir.normalize();
+		
+		vec3d F_damp = - dampingCoeff * dot(vRel, dir)*dir;
 		force[p1] = force[p1] + F_damp;
 		force[p2] = force[p2] - F_damp;
 	}
 
 	force[0].set(0, 0, 0);
-	force[w-1].set(0, 0, 0);
+	force[w*h-1].set(0, 0, 0);
 
 	// integration 
 	for (int i = 0; i < nPart; i++) {
@@ -143,6 +146,7 @@ void CCloth::visualize() {
 	glColor3f(0, 0, 1);
 
 }
+
 
 
 ```
