@@ -14,7 +14,7 @@ public:
 class CCloth {
 	int w;
 	int h;
-	
+
 	int nPart; // number of particles = w*h
 	int nSpring; // H+V+D springs
 	int nHSpring;
@@ -33,4 +33,5 @@ public:
 	void simulate(float dt);
 	void visualize();
 };
+
 ```
