@@ -118,7 +118,7 @@ double CKangGL::diffTimeInMicroSec(_timeCountType  timePre, _timeCountType timeN
 #endif
 }
 
-void CKangGL::addMicroSeconds(_timeCountType* orgTime, double timeToBeAddedInMicroSec){
+void CKangGL::addMicroSeconds(_timeCountType* orgTime, double timeToBeAddedInMicroSec) {
 	long addSec = (long)timeToBeAddedInMicroSec / 1000000;
 	long addMicro = (long)timeToBeAddedInMicroSec - addSec * 1000000;
 #ifdef WIN32
@@ -135,7 +135,7 @@ void CKangGL::checkTime(double &dt, double &et) {
 	getCurrentTime(&checkCount);
 
 	if (!bStarted || bPaused) dt = 0.0;
-	else {		
+	else {
 		dt = diffTimeInMicroSec(tempCount, checkCount);
 	}
 
@@ -173,7 +173,7 @@ void idle() {
 }
 
 void display() {
-	GLbitfield mask = bTrace ? GL_DEPTH_BUFFER_BIT: (GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+	GLbitfield mask = bTrace ? GL_DEPTH_BUFFER_BIT : (GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 	glClear(mask);
 	glMatrixMode(GL_MODELVIEW);
 	glLoadIdentity();
@@ -210,7 +210,7 @@ void GLinit(void) {
 void GLSetupWith(CKangGL *window, int *pArgc, char **argv, const char *title) {
 	win = window;
 	glutInit(pArgc, argv);
-	
+
 	glutInitDisplayMode(GLUT_DOUBLE | GLUT_RGBA | GLUT_DEPTH);
 	glutInitWindowPosition(100, 100);
 	glutInitWindowSize(500, 500);
