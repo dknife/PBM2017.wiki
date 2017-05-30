@@ -99,13 +99,27 @@ void CCloth::simulate(float dt) {
 		force[p2] = force[p2] - f1;
 	}
 
+	// damping for each spring
+	float dampingCoeff = 0.01;
+	for (int i = 0; i < nSpring; i++) {
+		int p1 = spring[i].i;
+		int p2 = spring[i].j;
+		vec3d v1 = vel[p1];
+		vec3d v2 = vel[p2];
+		vec3d vRel = v1 - v2;
+		vec3d F_damp = - dampingCoeff * vRel;
+		force[p1] = force[p1] + F_damp;
+		force[p2] = force[p2] - F_damp;
+	}
+
+	force[0].set(0, 0, 0);
+	force[w-1].set(0, 0, 0);
+
 	// integration 
 	for (int i = 0; i < nPart; i++) {
 		vel[i] = vel[i] + (force[i] / mass[i])*dt;
 		loc[i] = loc[i] + vel[i] * dt;
 	}
-
-
 }
 
 void CCloth::visualize() {
