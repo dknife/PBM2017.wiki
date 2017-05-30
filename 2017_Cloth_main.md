@@ -16,20 +16,20 @@ double rand(double minV, double maxV) {
 
 class CMyWindow : public CKangGL {
 public:
-	
 
-	CMyWindow() : CKangGL() {		
-		CCloth* myCloth = new CCloth(20,20, 30,30, 1, 20);
+
+	CMyWindow() : CKangGL() {
+		CCloth* myCloth = new CCloth(100, 100, 50, 50, 1, 1);
 		addCloth(myCloth);
 		addPlane(100, 100, 5);
-		setCamera(60, 100, 60, 0, 0, 0, 0, 1, 0);
+		setCamera(25, 50, 80, 25, 50, 0, 0, 1, 0);
 	}
 	~CMyWindow() {
-		
+
 	};
 
 	virtual void init(void) {
-		
+
 	};
 
 	virtual void clean(void) {
@@ -37,15 +37,14 @@ public:
 	}
 
 	virtual void doSimulation(double dt, double currentTime) { // time in seconds
-		if (dt > 0.05) dt = 0.05;
-		
-		int iter = 5;
+		if (dt > 0.01) dt = 0.01;
+
+		int iter = 10;
 
 		dt = dt / iter;
-		for(int i=0; i<iter;i++) cloth->simulate(dt);
-	
+		for (int i = 0; i<iter; i++) cloth->simulate(dt);
 	}
-	
+
 
 };
 
@@ -56,4 +55,5 @@ int main(int argc, char **argv) {
 	CMyWindow* mywin = new CMyWindow();
 	GLSetupWith(mywin, &argc, argv, "Cloth Simulation");
 }
+
 ```
