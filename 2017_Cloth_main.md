@@ -19,10 +19,10 @@ public:
 
 
 	CMyWindow() : CKangGL() {
-		CCloth* myCloth = new CCloth(100, 100, 50, 50, 1, 1);
+		CCloth* myCloth = new CCloth(100, 100, 50, 50, 1, 10);
 		addCloth(myCloth);
 		addPlane(100, 100, 5);
-		setCamera(25, 50, 80, 25, 50, 0, 0, 1, 0);
+		setCamera(25, 30, 80, 25, 30, 0, 0, 1, 0);
 	}
 	~CMyWindow() {
 
