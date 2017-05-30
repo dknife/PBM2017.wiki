@@ -72,7 +72,7 @@ class CKangGL {
 	bool bStarted;
 	bool bPaused;
 
-
+public:
 	CPlane *plane;
 	CCloth *cloth;
 
