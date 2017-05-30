@@ -55,7 +55,7 @@ public:
 			glVertex3f(-w, 0.0, -currentLoc);
 			currentLoc += interval;
 		}
-		glEnd();		
+		glEnd();
 	}
 };
 
@@ -94,7 +94,7 @@ public:
 	double mTx, mTy, mTz; // camera target
 	double mUx, mUy, mUz; // camera up vector
 
-	// Constructor and destructor
+						  // Constructor and destructor
 	CKangGL();
 	virtual ~CKangGL();
 
