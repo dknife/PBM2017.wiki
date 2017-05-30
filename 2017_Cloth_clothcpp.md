@@ -78,7 +78,32 @@ CCloth::CCloth(int nRow, int nCol, float width, float height,  float _mass, floa
 
 void CCloth::simulate(float dt) {
 
-	
+	// init force and set gravity
+	for (int i = 0; i < nPart; i++) {
+		force[i].set(0, 0, 0);
+		// gravity
+		force[i] = mass[i] * vec3d(0, -10.0, 0);
+	}
+
+	// spring force
+	for (int i = 0; i < nSpring; i++) {
+		int p1 = spring[i].i;
+		int p2 = spring[i].j;
+		// f1 = k * d * (p2-p1)/|p2-p1|
+		// f1 = spring constant * stretched length * direction
+		vec3d dir = loc[p2] - loc[p1]; 
+		float d = dir.len() - spring[i].l0;
+
+		vec3d f1 = spring[i].k * d * dir.getNormalized();
+		force[p1] = force[p1] + f1;
+		force[p2] = force[p2] - f1;
+	}
+
+	// integration 
+	for (int i = 0; i < nPart; i++) {
+		vel[i] = vel[i] + (force[i] / mass[i])*dt;
+		loc[i] = loc[i] + vel[i] * dt;
+	}
 
 
 }
