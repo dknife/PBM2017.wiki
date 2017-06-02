@@ -7,12 +7,14 @@
 #pragma comment(lib, "freeglut.lib")
 
 CCloth::CCloth(int nRow, int nCol, float width, float height, float _mass, float _k) :
-	w(nCol), h(nRow)
+w(nCol), h(nRow)
 {
 	nPart = w * h;
 	loc = new vec3d[nPart];
 	vel = new vec3d[nPart];
 	force = new vec3d[nPart];
+	normal = new vec3d[nPart];
+
 	mass = new float[nPart];
 
 	float xStep = width / (w - 1);
@@ -20,10 +22,10 @@ CCloth::CCloth(int nRow, int nCol, float width, float height, float _mass, float
 	for (int i = 0; i < nPart; i++) {
 		float x = (i % w)*xStep;
 		float y = (i / w)*yStep;
-		loc[i].set(x, 50, y);
+		loc[i].set(x, 5, y);
 		vel[i].set(0, 0, 0);
 		force[i].set(0, 0, 0);
-
+		normal[i].set(0, 1, 0);
 		mass[i] = _mass / nPart;
 	}
 
@@ -91,7 +93,7 @@ void CCloth::simulate(float dt) {
 		int p2 = spring[i].j;
 		// f1 = k * d * (p2-p1)/|p2-p1|
 		// f1 = spring constant * stretched length * direction
-		vec3d dir = loc[p2] - loc[p1]; 
+		vec3d dir = loc[p2] - loc[p1];
 		float d = dir.len() - spring[i].l0;
 
 		vec3d f1 = spring[i].k * d * dir.getNormalized();
@@ -109,14 +111,14 @@ void CCloth::simulate(float dt) {
 		vec3d vRel = v1 - v2;
 		vec3d dir = loc[p2] - loc[p1];
 		dir.normalize();
-		
-		vec3d F_damp = - dampingCoeff * dot(vRel, dir)*dir;
+
+		vec3d F_damp = -dampingCoeff * dot(vRel, dir)*dir;
 		force[p1] = force[p1] + F_damp;
 		force[p2] = force[p2] - F_damp;
 	}
 
 	force[0].set(0, 0, 0);
-	force[w*h-1].set(0, 0, 0);
+	force[w * (h - 1)].set(0, 0, 0);
 
 	// integration 
 	for (int i = 0; i < nPart; i++) {
@@ -126,27 +128,74 @@ void CCloth::simulate(float dt) {
 }
 
 void CCloth::visualize() {
-	glColor3f(1, 0, 0);
-	glPointSize(3);
-	glBegin(GL_POINTS);
-	for (int i = 0; i < nPart; i++) {
-		glVertex3f(loc[i].x, loc[i].y, loc[i].z);
-	}
-	glEnd();
-	glPointSize(0);
+	
+	for (int i = 0; i < nPart; i++) normal[i].set(0, 0, 0);
 
-	glBegin(GL_LINES);
-	for (int i = 0; i < nSpring; i++) {
-		int idx1 = spring[i].i;
-		int idx2 = spring[i].j;
-		glVertex3f(loc[idx1].x, loc[idx1].y, loc[idx1].z);
-		glVertex3f(loc[idx2].x, loc[idx2].y, loc[idx2].z);
+	for (int i = 0; i < w - 1; i++) {
+		for (int j = 0; j < h - 1; j++) {
+			int p0 = i + j*w;
+			int p1 = i + (j + 1)*w;
+			int p2 = 1 + i + (j + 1)*w;
+			int p3 = 1 + i + j*w;
+			vec3d v1 = loc[p1] - loc[p0];
+			vec3d v2 = loc[p2] - loc[p0];
+			vec3d v3 = loc[p3] - loc[p0];
+			vec3d n = cross(v1, v2);
+			normal[p0] = normal[p0] + n;
+			normal[p1] = normal[p1] + n;
+			normal[p2] = normal[p2] + n;
+			n = cross(v2, v3);
+			normal[p0] = normal[p0] + n;
+			normal[p2] = normal[p2] + n;
+			normal[p3] = normal[p3] + n;
+		}
+	}
+	for (int i = 0; i < nPart; i++) normal[i].normalize();
+
+	glEnable(GL_CULL_FACE);
+	glCullFace(GL_BACK);
+
+	glColor3f(1, 0, 0);
+	glBegin(GL_QUADS);
+	for (int i = 0; i < w - 1; i++) {
+		for (int j = 0; j < h - 1; j++) {
+			int p0 = i + j*w;
+			int p1 = i + (j+1)*w;
+			int p2 = 1 + i + (j+1)*w;
+			int p3 = 1 + i + j*w;
+			glNormal3f(normal[p0].x, normal[p0].y, normal[p0].z);
+			glVertex3f(loc[p0].x, loc[p0].y, loc[p0].z);
+			glNormal3f(normal[p1].x, normal[p1].y, normal[p1].z);
+			glVertex3f(loc[p1].x, loc[p1].y, loc[p1].z);
+			glNormal3f(normal[p2].x, normal[p2].y, normal[p2].z);
+			glVertex3f(loc[p2].x, loc[p2].y, loc[p2].z);
+			glNormal3f(normal[p3].x, normal[p3].y, normal[p3].z);
+			glVertex3f(loc[p3].x, loc[p3].y, loc[p3].z);
+		}
 	}
 	glEnd();
+
 	glColor3f(0, 0, 1);
+	glBegin(GL_QUADS);
+	for (int i = 0; i < w - 1; i++) {
+		for (int j = 0; j < h - 1; j++) {
+			int p0 = i + j*w;
+			int p1 = i + (j + 1)*w;
+			int p2 = 1 + i + (j + 1)*w;
+			int p3 = 1 + i + j*w;
+			glNormal3f(-normal[p3].x, -normal[p3].y, -normal[p3].z);
+			glVertex3f(loc[p3].x, loc[p3].y, loc[p3].z);
+			glNormal3f(-normal[p2].x, -normal[p2].y, -normal[p2].z);
+			glVertex3f(loc[p2].x, loc[p2].y, loc[p2].z);
+			glNormal3f(-normal[p1].x, -normal[p1].y, -normal[p1].z);
+			glVertex3f(loc[p1].x, loc[p1].y, loc[p1].z);
+			glNormal3f(-normal[p0].x, -normal[p0].y, -normal[p0].z);
+			glVertex3f(loc[p0].x, loc[p0].y, loc[p0].z);
+		}
+	}
+	glEnd();
 
 }
-
 
 
 ```
