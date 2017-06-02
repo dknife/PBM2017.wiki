@@ -1,5 +1,4 @@
 ``` c++
-
 #ifndef _TONGMYONG_YMKANG_SIMPLE_GL_2017_
 #define _TONGMYONG_YMKANG_SIMPLE_GL_2017_
 
@@ -94,7 +93,7 @@ public:
 	double mTx, mTy, mTz; // camera target
 	double mUx, mUy, mUz; // camera up vector
 
-						  // Constructor and destructor
+	// Constructor and destructor
 	CKangGL();
 	virtual ~CKangGL();
 
@@ -144,5 +143,4 @@ private:
 void GLSetupWith(CKangGL *window, int *pargc, char **argv, const char *title);
 
 #endif
-
 ```
