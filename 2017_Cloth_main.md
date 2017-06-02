@@ -19,7 +19,7 @@ public:
 
 
 	CMyWindow() : CKangGL() {
-		CCloth* myCloth = new CCloth(100, 100, 10, 10, 1, 1.5);
+		CCloth* myCloth = new CCloth(50, 50, 10, 10, 1, 1.5);
 		addCloth(myCloth);
 		addPlane(100, 100, 5);
 		setCamera(5, 3, 15, 5, 5, 0, 0, 1, 0);
@@ -39,7 +39,7 @@ public:
 	virtual void doSimulation(double dt, double currentTime) { // time in seconds
 		if (dt > 0.01) dt = 0.01;
 
-		int iter = 15;
+		int iter = 5;
 
 		dt = dt / iter;
 		for (int i = 0; i<iter; i++) cloth->simulate(dt);
