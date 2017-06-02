@@ -39,7 +39,7 @@
 [[실습 7-1 경계 내에서 충돌하는 구|2017_collidingSphereInBoundary]]
 
 
-[옷감 시뮬레이션 시작]
+[옷감 시뮬레이션]
 
 [[Code 1 main.cpp|2017_Cloth_main]]
 
