@@ -1,5 +1,4 @@
 ``` c++
-
 #include "KangGL.h"
 #include <stdlib.h>
 #include <stdio.h>
@@ -47,7 +46,12 @@ void CKangGL::idle(void) {
 
 void CKangGL::display(void) {
 	if (plane) plane->visualize();
+
+	glEnable(GL_COLOR_MATERIAL);
+	glEnable(GL_LIGHTING);
+	glEnable(GL_LIGHT0);
 	if (cloth) cloth->visualize();
+	glDisable(GL_LIGHTING);
 
 }
 
@@ -224,5 +228,4 @@ void GLSetupWith(CKangGL *window, int *pArgc, char **argv, const char *title) {
 	glClearColor(0.7, 0.7, 1.0, 1.0);
 	glutMainLoop();
 }
-
 ```
