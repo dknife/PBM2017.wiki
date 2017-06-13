@@ -1,5 +1,4 @@
 ``` c++
-
 #include "./GLUT/freeglut.h"
 #include <math.h>
 #include <stdio.h>
@@ -8,10 +7,7 @@
 #include "KangGL.h"
 #include "vec3d.h"
 
-double rand(double minV, double maxV) {
-	double interval = maxV - minV;
-	return minV + interval * ((rand() % 10001) / 10000.0);
-}
+
 
 
 class CMyWindow : public CKangGL {
@@ -23,7 +19,7 @@ public:
 		CConfetti* myCloth = new CConfetti(101, 101, 10, 10, 1, 1.5);
 		addCloth(myCloth);
 		addPlane(100, 100, 5);
-		setCamera(5, 15, 15, 5, 5, 5, 0, 1, 0);
+		setCamera(5, 2, 15, 5, 0, 5, 0, 1, 0);
 	}
 	~CMyWindow() {
 
@@ -56,5 +52,4 @@ int main(int argc, char **argv) {
 	CMyWindow* mywin = new CMyWindow();
 	GLSetupWith(mywin, &argc, argv, "Cloth Simulation");
 }
-
 ```
