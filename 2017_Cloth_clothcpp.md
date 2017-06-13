@@ -117,6 +117,21 @@ void CCloth::simulate(float dt) {
 		force[p2] = force[p2] - F_damp;
 	}
 
+	
+	vec3d wind(10, 0, -3);
+	float dragCoeff = 0.00001;
+	float liftCoeff = 0.00001;
+	// wind drag
+	for (int i = 0; i < nPart; i++) {
+		vec3d relVel = wind -vel[i];
+		float DOT = dot(relVel, normal[i]);
+		float sign = DOT>0 ? 1.0 : -1.0;
+		force[i] = force[i] + dragCoeff*fabs(DOT)*relVel;
+		force[i] = force[i] + liftCoeff*sign*cross(cross(relVel, normal[i]), relVel);
+		
+	}
+	
+
 	force[0].set(0, 0, 0);
 	force[w * (h - 1)].set(0, 0, 0);
 
@@ -175,7 +190,7 @@ void CCloth::visualize() {
 	}
 	glEnd();
 
-	glColor3f(0, 0, 1);
+	glColor3f(1, 0, 0);
 	glBegin(GL_QUADS);
 	for (int i = 0; i < w - 1; i++) {
 		for (int j = 0; j < h - 1; j++) {
