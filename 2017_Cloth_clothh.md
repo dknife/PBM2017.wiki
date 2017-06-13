@@ -12,6 +12,8 @@ public:
 };
 
 class CCloth {
+
+public:
 	int w;
 	int h;
 
@@ -30,10 +32,23 @@ class CCloth {
 
 
 public:
+	CCloth() {}
 	CCloth(int nRow, int nCol, float width, float height, float _mass, float _k);
 
 	void simulate(float dt);
-	void visualize();
+	virtual void visualize();
 };
+
+
+class CConfetti : public CCloth {
+
+public:
+	CConfetti(int nRow, int nCol, float width, float height, float _mass, float _k);
+
+	virtual void visualize();
+};
+
+
+double rand(double minV, double maxV);
 
 ```
