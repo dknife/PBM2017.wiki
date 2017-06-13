@@ -57,10 +57,6 @@
 
 [[Code 1 main.cpp|2017_Cloth_mainB]]
 
-[[Code 2 KangGL.h|2017_Cloth_KangGLhB]]
-
-[[Code 3 KangGL.cpp|2017_Cloth_KangGLcppB]]
-
 [[Code 4 cloth.h|2017_Cloth_clothhB]]
 
 [[Code 5 cloth.cpp|2017_Cloth_clothcppB]]
