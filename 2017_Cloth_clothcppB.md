@@ -121,11 +121,12 @@ void CCloth::simulate(float dt) {
 	// wind drag and lift
 	static float angle = 0.0f;
 	angle += 0.0001;
-	vec3d wind = vec3d(cos(angle)*50, 0, sin(angle)*50);
+	vec3d wind = vec3d(20, 0, 20);// (cos(angle) * 50, 0, sin(angle) * 50);
 	float dragCoeff = 0.00001;
-	float liftCoeff = 0.0001;
+	float liftCoeff = 0.00005;
 	for (int i = 0; i < nPart; i++) {
-		vec3d relWind = wind -vel[i];
+		vec3d relWind = vec3d(wind.x*rand(0.9, 1.1), wind.y*rand(0.9, 1.1), wind.z*rand(0.9, 1.1)) - vel[i];
+		//vec3d relWind = vec3d(wind.x, wind.y, wind.z) - vel[i];
 		vec3d windDir = relWind.getNormalized();
 		float DOT = dot(relWind, normal[i]);
 		vec3d dragForce = dragCoeff * fabs(DOT) * windDir;
@@ -144,6 +145,9 @@ void CCloth::simulate(float dt) {
 	for (int i = 0; i < nPart; i++) {
 		vel[i] = vel[i] + (force[i] / mass[i])*dt;
 		loc[i] = loc[i] + vel[i] * dt;
+		if (loc[i].y <= 0) {
+			loc[i].y = 0.0; vel[i] = vel[i] * 0.0;
+		}
 	}
 }
 
@@ -342,6 +346,12 @@ void CConfetti::visualize() {
 	}
 	glEnd();
 
+}
+
+
+double rand(double minV, double maxV) {
+	double interval = maxV - minV;
+	return minV + interval * ((rand() % 10001) / 10000.0);
 }
 
 ```
