@@ -7,7 +7,7 @@
 #pragma comment(lib, "freeglut.lib")
 
 CCloth::CCloth(int nRow, int nCol, float width, float height, float _mass, float _k) :
-w(nCol), h(nRow)
+	w(nCol), h(nRow)
 {
 	nPart = w * h;
 	loc = new vec3d[nPart];
@@ -118,10 +118,27 @@ void CCloth::simulate(float dt) {
 	}
 
 
-	
+	// wind drag and lift
+	static float angle = 0.0f;
+	angle += 0.0001;
+	vec3d wind = vec3d(cos(angle)*50, 0, sin(angle)*50);
+	float dragCoeff = 0.00001;
+	float liftCoeff = 0.0001;
+	for (int i = 0; i < nPart; i++) {
+		vec3d relWind = wind -vel[i];
+		vec3d windDir = relWind.getNormalized();
+		float DOT = dot(relWind, normal[i]);
+		vec3d dragForce = dragCoeff * fabs(DOT) * windDir;
+
+		float sign = DOT > 0 ? 1.0 : -1.0;
+		float liftMagnitude = sign * cross(relWind, normal[i]).len();		
+		vec3d liftForce = liftCoeff * liftMagnitude * normal[i];
+
+		force[i] = force[i] + dragForce + liftForce;
+	}
 
 	force[0].set(0, 0, 0);
-	force[w * (h - 1)].set(0, 0, 0);
+	//force[w * (h - 1)].set(0, 0, 0);
 
 	// integration 
 	for (int i = 0; i < nPart; i++) {
@@ -131,7 +148,7 @@ void CCloth::simulate(float dt) {
 }
 
 void CCloth::visualize() {
-	
+
 	for (int i = 0; i < nPart; i++) normal[i].set(0, 0, 0);
 
 	for (int i = 0; i < w - 1; i++) {
@@ -163,8 +180,8 @@ void CCloth::visualize() {
 	for (int i = 0; i < w - 1; i++) {
 		for (int j = 0; j < h - 1; j++) {
 			int p0 = i + j*w;
-			int p1 = i + (j+1)*w;
-			int p2 = 1 + i + (j+1)*w;
+			int p1 = i + (j + 1)*w;
+			int p2 = 1 + i + (j + 1)*w;
 			int p3 = 1 + i + j*w;
 			glNormal3f(normal[p0].x, normal[p0].y, normal[p0].z);
 			glVertex3f(loc[p0].x, loc[p0].y, loc[p0].z);
@@ -199,7 +216,6 @@ void CCloth::visualize() {
 	glEnd();
 
 }
-
 
 ```
 
